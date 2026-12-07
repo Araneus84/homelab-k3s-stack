@@ -53,11 +53,13 @@ data:
     EXCLUDES=( {{- range .Values.backup.excludes }} "--exclude={{ . }}" {{- end }} )
     "${RESTIC_BIN}" backup \
       "${TAGS[@]}" \
+      --host "{{ .Values.restic.host }}" \
       "${EXCLUDES[@]}" \
       "{{ .Values.backup.sourceMountPath }}"
 
     log "forget + prune (retention)"
     "${RESTIC_BIN}" forget --prune \
+      --group-by "{{ .Values.retention.groupBy }}" \
       --keep-daily {{ .Values.retention.keepDaily }} \
       --keep-monthly {{ .Values.retention.keepMonthly }} \
       --keep-yearly {{ .Values.retention.keepYearly }}

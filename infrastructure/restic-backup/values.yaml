@@ -27,6 +27,7 @@ restic:
   passwordSecretName: restic-plex-credentials
   passwordSecretKey: RESTIC_PASSWORD
   repositoryMountPath: /restic-repo
+  host: plex
 
 repoPvc:
   enabled: true
@@ -53,6 +54,7 @@ retention:
   keepDaily: 14
   keepMonthly: 1
   keepYearly: 1
+  groupBy: tags
 
 resources:
   requests:
